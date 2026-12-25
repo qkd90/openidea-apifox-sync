@@ -1,0 +1,9 @@
+/target/
+/dist/
+*.key
+.env*
+.idea/
+.openidea/
+.apifox/
+*.local.json
+/apifox-openapi.json

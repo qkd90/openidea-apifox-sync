@@ -1,0 +1,22 @@
+{
+  "Preview OpenAPI from Python, Go and Java. Sync selected endpoints or changes on save to Apifox.": "从 Python、Go 和 Java 源码生成 OpenAPI，支持选择接口上传和保存时增量同步。",
+  "Apifox Access Token": "Apifox 访问令牌",
+  "Only used for imports at api.apifox.com.": "仅用于向 api.apifox.com 导入文档。",
+  "Read saved route and model declarations under the selected directory.": "读取指定目录下已保存的路由和模型声明。",
+  "Remember scope, destination, API index and sync fingerprints per project.": "按项目记录扫描范围、目标、接口索引和同步摘要。",
+  "Detect file saves for opt-in automatic sync.": "监听文件保存事件，仅在你开启后自动同步。",
+  "Get the active file path for file commands.": "定位当前编辑器文件。",
+  "Let OpenIDEA inject the access token into the authorization header.": "由 OpenIDEA 将访问令牌注入请求头。",
+  "Submit OpenAPI documents to the official import API.": "通过官方导入接口提交 OpenAPI 文档。",
+  "Apifox Sync: Open API Explorer": "Apifox Sync · 打开接口列表",
+  "Apifox Sync: Set Source Directory and URL Prefix": "Apifox Sync · 设置扫描目录与路径前缀",
+  "Apifox Sync: Configure Apifox Destination": "Apifox Sync · 配置 Apifox 目标项目",
+  "Apifox Sync: Scan Saved Sources": "Apifox Sync · 扫描已保存的源码",
+  "Apifox Sync: Preview OpenAPI JSON": "Apifox Sync · 预览 OpenAPI JSON",
+  "Apifox Sync: Choose APIs to Upload": "Apifox Sync · 选择接口上传",
+  "Apifox Sync: Upload Current File or Folder": "Apifox Sync · 上传当前文件或目录",
+  "Apifox Sync: Upload All Scanned APIs": "Apifox Sync · 上传扫描范围内的全部接口",
+  "Apifox Sync: Toggle Sync on Save": "Apifox Sync · 开启或关闭保存时同步",
+  "Apifox Sync: Upload an OpenAPI JSON File": "Apifox Sync · 上传 OpenAPI JSON 文件",
+  "Apifox Sync: Review Permissions": "Apifox Sync · 查看插件权限"
+}

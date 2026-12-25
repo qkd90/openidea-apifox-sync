@@ -1,0 +1,128 @@
+id = "qkd90.apifox-sync"
+name = "Apifox Sync"
+version = "0.1.0"
+description = "Preview OpenAPI from Python, Go and Java. Sync selected endpoints or changes on save to Apifox."
+authors = ["qkd90"]
+homepage = "https://github.com/qkd90/openidea-apifox-sync"
+categories = ["tools"]
+icon = "icon.svg"
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+activation = ["on-event:file-saved", "on-view:routes", "on-command:*"]
+
+[capabilities]
+required = ["project.read", "storage", "events"]
+optional = ["editor.read", "secrets", "net:api.apifox.com"]
+
+[capabilities.reasons]
+"project.read" = "Read saved route and model declarations under the selected directory."
+"storage" = "Remember scope, destination, API index and sync fingerprints per project."
+"events" = "Detect file saves for opt-in automatic sync."
+"editor.read" = "Get the active file path for file commands."
+"secrets" = "Let OpenIDEA inject the access token into the authorization header."
+"net:api.apifox.com" = "Submit OpenAPI documents to the official import API."
+
+[[contributes.secrets]]
+name = "apifox-token"
+label = "Apifox Access Token"
+description = "Only used for imports at api.apifox.com."
+
+[[contributes.views]]
+id = "routes"
+title = "Apifox Sync"
+icon = "icon.svg"
+location = "left"
+
+[[contributes.commands]]
+id = "open"
+title = "Apifox Sync: Open API Explorer"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "scope"
+title = "Apifox Sync: Set Source Directory and URL Prefix"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "configure"
+title = "Apifox Sync: Configure Apifox Destination"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "scan"
+title = "Apifox Sync: Scan Saved Sources"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "preview"
+title = "Apifox Sync: Preview OpenAPI JSON"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "select"
+title = "Apifox Sync: Choose APIs to Upload"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "current"
+title = "Apifox Sync: Upload Current File or Folder"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "sync"
+title = "Apifox Sync: Upload All Scanned APIs"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "auto"
+title = "Apifox Sync: Toggle Sync on Save"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "spec"
+title = "Apifox Sync: Upload an OpenAPI JSON File"
+category = "Apifox Sync"
+
+[[contributes.commands]]
+id = "permissions"
+title = "Apifox Sync: Review Permissions"
+category = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "current"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "select"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "preview"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "spec"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "scope"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "current"
+submenu = "Apifox Sync"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "spec"
+submenu = "Apifox Sync"
