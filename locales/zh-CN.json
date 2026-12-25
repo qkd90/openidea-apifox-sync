@@ -1,4 +1,5 @@
 {
+  "Publisher-signed package with installation and permission details.": "新增发布者签名，补充安装与权限说明。",
   "Preview OpenAPI from Python, Go and Java. Sync selected endpoints or changes on save to Apifox.": "从 Python、Go 和 Java 源码生成 OpenAPI，支持选择接口上传和保存时增量同步。",
   "Apifox Access Token": "Apifox 访问令牌",
   "Only used for imports at api.apifox.com.": "仅用于向 api.apifox.com 导入文档。",

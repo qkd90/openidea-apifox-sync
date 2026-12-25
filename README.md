@@ -6,7 +6,7 @@
 
 ## 安装和首次使用
 
-1. 从 Releases 下载 `qkd90.apifox-sync-0.1.0.oiplugin`，在 OpenIDEA 的 **设置 → 插件 → 从插件包文件安装** 中打开。需要插件 API 1.21 或更高的兼容版本。当前提供未签名的磁盘安装包，安装前可用同页的 SHA256SUMS 核对。
+1. 从 Releases 下载 `qkd90.apifox-sync-0.1.1.oiplugin`，在 OpenIDEA 的 **设置 → 插件 → 从插件包文件安装** 中打开。需要插件 API 1.21 或更高的兼容版本。从 v0.1.1 起由发布者 qkd90 签名。手动安装前可用同页的 SHA256SUMS 核对。
 2. 打开后端项目。按 `Ctrl+Shift+A`，搜索 `Apifox Sync`，选择 **打开接口列表**。也可以直接打开左侧 Apifox Sync 工具窗口。
 3. 右键项目树中的服务目录，选 **Apifox Sync → 设置扫描目录与路径前缀**。扫描目录使用相对路径，应包含路由注册文件、处理器和模型。默认不附加 URL 前缀。一个项目有多个服务时，建议每次只选一个服务。
 4. 保存源码后点 **刷新**，双击接口可定位声明。点 **预览** 查看只读的 OpenAPI JSON。此时无需令牌或网络。
@@ -69,6 +69,15 @@ def private():
 
 ## 数据与权限
 
+| 插件权限 | 用途 |
+| --- | --- |
+| `project.read` | 按所选目录读取磁盘上的路由、模型和手动选定的 OpenAPI 文档 |
+| `storage` | 按项目保留扫描配置、接口索引与上次成功同步摘要 |
+| `events` | 在已开启自动同步的项目中监听保存事件 |
+| `editor.read`（可选） | 在编辑器右键操作时获取当前文件名 |
+| `secrets`（可选） | 由 IDE 密钥库注入 Apifox 请求头，插件不读取令牌明文 |
+| `net:api.apifox.com`（可选） | 只向 Apifox 官方接口提交所选范围的 OpenAPI 文档 |
+
 - 只读项目文件，无项目写入、外部进程执行、遥测或任意主机访问权限。不会运行被扫描工程，也不会调用业务接口。
 - 源码模式只向 `https://api.apifox.com` 提交生成的文档。文档包含路由、说明、字段名、类型、约束等元数据。上传前请检查这些内容是否适合目标项目。
 - OpenIDEA 通过密钥库注入 Authorization 请求头。令牌由同一插件下的项目共享，目标项目、扫描范围、上次接口索引和同步摘要按本地项目根路径隔离。
@@ -88,10 +97,16 @@ cargo run --locked --example inspect -- ./backend
 cargo run --locked --example inspect -- ./backend --json
 openidea-plugin build
 openidea-plugin check .
-openidea-plugin pack --out dist/qkd90.apifox-sync-0.1.0.oiplugin
+openidea-plugin pack --out dist/qkd90.apifox-sync-0.1.1.oiplugin
 ```
 
+上面的打包命令仅供本地调试。维护者构建发布包时应向 `openidea-plugin pack` 传入 `--publisher qkd90` 和 `--key` 指定的仓库外密钥文件。
+
 `inspect` 只执行静态扫描并将清单或文档输出到标准输出。自动化测试使用匿名样例和 SDK 的 MockHost，不需要 Apifox 账号。
+
+## 许可证
+
+插件源码使用 [MIT 许可证](LICENSE)，版权归 qkd90 所有。
 
 ## 参考
 

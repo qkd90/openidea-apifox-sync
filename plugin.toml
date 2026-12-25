@@ -1,8 +1,10 @@
 id = "qkd90.apifox-sync"
 name = "Apifox Sync"
-version = "0.1.0"
+version = "0.1.1"
+change-notes = "Publisher-signed package with installation and permission details."
 description = "Preview OpenAPI from Python, Go and Java. Sync selected endpoints or changes on save to Apifox."
 authors = ["qkd90"]
+license = "MIT"
 homepage = "https://github.com/qkd90/openidea-apifox-sync"
 categories = ["tools"]
 icon = "icon.svg"
