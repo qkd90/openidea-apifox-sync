@@ -104,6 +104,25 @@ openidea-plugin pack --out dist/qkd90.apifox-sync-0.1.1.oiplugin
 
 `inspect` 只执行静态扫描并将清单或文档输出到标准输出。自动化测试使用匿名样例和 SDK 的 MockHost，不需要 Apifox 账号。
 
+## 维护者发版
+
+在插件仓库的 `main` 分支执行下面的命令，把示例版本换成你的新版本号。也可以在 PowerShell 7 下运行 `.\release.ps1 -Version 0.1.2`。
+
+```powershell
+.\release.cmd 0.1.2
+```
+
+脚本会更新版本号和版本说明，运行测试、Clippy 和 Wasm 构建，用原发布者密钥签名并运行 `openidea-plugin check`。随后它会提交源码、同时推送 `main` 和对应标签，上传安装包及 `SHA256SUMS`，校验 GitHub 附件后发布 Release。
+
+市场更新使用[官方登记仓库](https://github.com/l0ng-ai/openidea-plugins#publishing-a-plugin)的最新 `main` 作为起点，只在发布者的 Fork 新建独立分支，为 `plugins/qkd90.apifox-sync.toml` 追加版本记录。**最后打开终端显示的链接，检查差异并自行点击 Create pull request**。链接同时保存在 `dist/v0.1.2/PR.txt`。脚本不会提交 PR，也不会改动 Fork 的 `main`。
+
+- 想先检查构建和签名，可运行 `.\release.cmd 0.1.2 --dry-run` 或 `.\release.ps1 -Version 0.1.2 -DryRun`。预演仅在临时副本中改版本，会读取远端状态，不会推送。首次登记尚未合并时，预演会使用 Fork 中的待审记录。
+- 发布会带上本地尚未推送的提交，以及已跟踪的 Rust 源码、测试、示例、语言文件、图标、许可证和版本相关文件的修改。新源码请先用 `git add` 选定，部分暂存和范围外的修改会中止发布。先检查 `git status`，确认内容可以公开。
+- 网络中断后，在工作区与本次发布提交一致时重新执行同一版本命令即可补传缺失附件。脚本拒绝覆盖冲突标签、同名不同内容的附件或已存在的其他分支内容。
+- 环境需要 Git、GitHub CLI、Python 3.11+（或 Python 3.10 加 tomli）、Rust 工具链及 `wasm32-wasip2`。使用发布者账号的 GitHub CLI 登录或现有 Git 凭据管理器。默认密钥位于用户主目录下的 `.openidea-publisher/qkd90.key`。密钥须放在源码仓库外，严禁提交。
+- 支持 `OPENIDEA_PYTHON`、`OPENIDEA_SIGNING_KEY` 和 `OPENIDEA_PLUGIN_CLI` 指定本机文件路径。Windows 会识别当前盘的 `OpenIDEADev` 工具链，也可指定 `OPENIDEA_DEV_HOME`。若没有现成的官方 CLI，首次运行会从锁定的 OpenIDEA 源码在 `target/openidea-cli` 下编译。
+- 发布脚本位于 [release.py](.github/release.py)。运行 `python -I -B .github/test_release.py` 可在临时 Git 仓库测试发布及重试流程，测试只用模拟的 GitHub Release 和安装包。
+
 ## 许可证
 
 插件源码使用 [MIT 许可证](LICENSE)，版权归 qkd90 所有。
